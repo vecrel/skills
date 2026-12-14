@@ -19,8 +19,9 @@ jobs:
       - run: python -m pip install PyYAML==6.0.3
       - run: python scripts/check.py
       - run: bash tests/install.sh
-      - name: Test the browser probe against controlled tables
+      - name: Test rendered controls and live tables
         run: |
           npm install --no-save --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
           "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          PLAYWRIGHT_PATH="$RUNNER_TEMP/browser/node_modules/playwright" node tests/controls.cjs
           PLAYWRIGHT_PATH="$RUNNER_TEMP/browser/node_modules/playwright" node tests/probe.cjs

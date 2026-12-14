@@ -27,6 +27,7 @@ bash tests/install.sh
 提供一个应该命中的请求和一个容易误触的相邻请求。审查实际结果和副作用。修改实时表格测量脚本时，用已有的 Playwright 和 Chromium 运行下列浏览器测试，或设置 PLAYWRIGHT_PATH 指向本机已有的 playwright-core。该依赖仅用于浏览器测试。
 
 ```sh
+node tests/controls.cjs
 DURATION_MS=60000 node tests/probe.cjs
 ```
 

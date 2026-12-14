@@ -1,6 +1,6 @@
 ---
 name: webapp-design
-description: Design or review interactive web app screens, especially inconsistent controls, tab motion, overlays and keyboard states. For live refresh jitter alone, focus on data rendering.
+description: Design or review interactive web app screens, especially native controls, date pickers, browser dialogs, tab motion, overlays and keyboard states. For live refresh jitter alone, focus on data rendering.
 ---
 
 # Web app design
@@ -15,6 +15,12 @@ Identify the user's main action and inspect the closest working screen, shared c
 - For a mixed request, isolate the interaction problem from any data refresh problem. If available, use `realtime-data-ui` for the latter. Otherwise keep stable row identities, reserve column widths and test focus during updates.
 
 Read only material needed for the current decision. Use the installed design system and verified APIs. Introduce a library only when a concrete behavior is missing and its integration cost is justified. Avoid loading multiple general design guides. If a specialist is useful, ask it one narrowly scoped question or consult the matching documentation. Never assume an optional skill is installed or silently install it.
+
+## Required control check
+
+Use product components for visible select menus, suggestions, date/time/color pickers and dialogs. Do not ship browser-default popups or application calls to alert, confirm or prompt. Keep accessible semantics and hidden backing controls. Follow [control patterns](references/controls.md) for exceptions.
+
+Before delivery, run the [source scan](scripts/scan-controls.cjs) on affected UI sources and shared controls. Check the rendered screen, including open and conditional states, using the [audit procedure](references/audit.md). Fix in-scope regressions or report findings for review-only requests. State any unverified controls or exceptions.
 
 ## Verify in use
 

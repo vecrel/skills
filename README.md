@@ -4,7 +4,7 @@
 
 | 技能 | 适用场景 | 示例 |
 | --- | --- | --- |
-| [webapp-design](skills/webapp-design/SKILL.md) | 表单、浮层、键盘交互、切换动效与设计一致性 | 用 `$webapp-design` 改进策略选择器，快速切换后保留最后一次选择 |
+| [webapp-design](skills/webapp-design/SKILL.md) | 原生控件排查、统一表单与浮层、键盘交互和切换动效 | 用 `$webapp-design` 改进策略选择器，快速切换后保留最后一次选择 |
 | [realtime-data-ui](skills/realtime-data-ui/SKILL.md) | 轮询和推送造成的列宽、顺序、焦点、滚动或图表问题 | 用 `$realtime-data-ui` 修复连接表刷新抖动，测量 60 秒的列宽偏移 |
 
 ## 安装
@@ -24,6 +24,16 @@ npx skills add vecrel/skills --skill webapp-design realtime-data-ui -a codex -y
 ```
 
 省略 `-a codex` 可按 CLI 提示选择工具。需要跨项目使用时可加 `-g`。安装后按客户端要求重新加载技能列表。
+
+## 原生控件审查
+
+`webapp-design` 自带[源码扫描和浏览器检查](skills/webapp-design/references/audit.md)。在项目根目录指定前端源码目录即可扫描。使用 Node.js 18+，扫描本身无需安装依赖。
+
+```sh
+node .agents/skills/webapp-design/scripts/scan-controls.cjs src
+```
+
+扫描列出候选位置。交付前还需要检查展开的菜单、日期面板和弹窗，确认隐藏的原生控件没有重复焦点或影响提交。可选的 `--strict` 仅针对疑似浏览器弹窗调用返回失败。
 
 ## 控制上下文
 

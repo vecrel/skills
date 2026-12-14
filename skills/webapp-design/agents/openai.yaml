@@ -1,4 +1,4 @@
 interface:
   display_name: "Web App Design"
   short_description: "Design consistent controls, states and motion in web apps"
-  default_prompt: "Use $webapp-design to improve the interaction states, keyboard behavior and motion of this screen."
+  default_prompt: "Use $webapp-design to audit native controls and improve component states, keyboard behavior and motion."
