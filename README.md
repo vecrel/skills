@@ -4,7 +4,7 @@
 
 | 技能 | 适用场景 | 示例 |
 | --- | --- | --- |
-| [webapp-design](skills/webapp-design/SKILL.md) | 原生控件排查、统一表单与浮层、键盘交互和切换动效 | 用 `$webapp-design` 改进策略选择器，快速切换后保留最后一次选择 |
+| [webapp-design](skills/webapp-design/SKILL.md) | 后台布局与侧栏、统一表单与浮层、键盘交互和切换动效 | 用 `$webapp-design` 改进策略选择器，快速切换后保留最后一次选择 |
 | [realtime-data-ui](skills/realtime-data-ui/SKILL.md) | 轮询和推送造成的列宽、顺序、焦点、滚动或图表问题 | 用 `$realtime-data-ui` 修复连接表刷新抖动，测量 60 秒的列宽偏移 |
 
 ## 安装
@@ -45,6 +45,8 @@ npm run dev
 | dashboard | 看板、数据分析 | TanStack Table、Recharts |
 | operations | 管理后台 | dashboard 加 TanStack Query、React Hook Form、Zod、Vitest |
 | workflow | 节点编辑、流程编排 | React Flow、Motion、dnd-kit、React Hook Form、Zod |
+
+`dashboard` 和 `operations` 默认生成[内嵌式应用框架](skills/webapp-design/references/app-shell.md)，包含可折叠图标栏、页面搜索、独立手机抽屉和一体化指标区。桌面导航偏好在本地保存。`minimal` 和 `workflow` 保留简洁布局。执行 `--plan` 可查看布局和依赖。安装 Playwright 后，可对已启动的示例运行 `node tests/app-shell.cjs http://127.0.0.1:5173`，检查导航、搜索、移动抽屉和减少动效模式。
 
 通过 `--framework next` 选择 App Router。用 `--with motion,forms` 组合功能。已有项目先用 `--plan`，避免覆盖或更换现有框架。预设声明应用依赖，安装技能本身不会安装这些包。参见[选择指南](skills/webapp-design/references/scaffold.md)和[版本清单](skills/webapp-design/assets/starter/stack.json)。
 

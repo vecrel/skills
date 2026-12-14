@@ -22,6 +22,10 @@ npm run dev
 - --with accepts comma-separated additions. Use table for interactive grids, virtual for measured list bottlenecks, charts for charting, query for shared server state, forms for React Hook Form with Zod and resolvers, validation for Zod alone, motion for complex choreography, drag for dnd-kit, flow for node editors, router for React Router on Vite, code for Shiki, pdf for PDF.js and test for Vitest. Use project APIs for realtime streams. Consult realtime-data-ui if available.
 - Keep specialized dependencies contextual. Add map rendering and tiled archives only when needed. Keep Laravel, Inertia, SQLite and Pest in compatible server projects. Review editor requirements before adopting Tiptap or Excalidraw. See the [complete source inventory](reui-inventory.md) for frequencies and individual templates.
 
+## Workspace layout
+
+Dashboard and operations generate the [inset app shell](app-shell.md). Minimal and workflow keep a simple canvas. Check the layout field in the plan. The shell is an original example with hash navigation, a persistent desktop rail, page search, a mobile drawer and a shared metric strip. Replace the sample services and integrate the host router and permissions before use. The shell adds no packages.
+
 ## Registry components
 
 Use the generated components.json, which maps @reui to the [official registry](https://reui.io/docs/registry). ReUI is a shadcn registry. Never install @reui/* through npm. Confirm the component's access tier and review generated dependencies, file collisions and CSS before adding it. Use existing registry credentials only through the product's authorized workflow. Do not assume access to Ultimate templates. A free item can be inspected from the generated app with:

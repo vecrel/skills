@@ -22,12 +22,14 @@ function plan(framework='vite',preset='minimal',withFeatures=[]) {
   for (const group of [stack.base,stack.frameworks[framework],...features.map(key=>stack.features[key])]) {
     for (const field of ['dependencies','devDependencies']) Object.assign(pkg[field],group[field])
   }
-  return {framework,preset,features,pkg,registry:stack.registry}
+  return {framework,preset,layout:['dashboard','operations'].includes(preset)?'inset':'simple',features,pkg,registry:stack.registry}
 }
 
 function generate(target,selection) {
   const {pkg,framework,registry,features}=selection
   const next=framework==='next'
+  const inset = selection.layout==='inset'
+  const template = name => fs.readFileSync(path.join(root,name+'.tpl'),'utf8')
   const files = {
     'package.json':json(pkg),
     'components.json':json({
@@ -43,8 +45,9 @@ function generate(target,selection) {
       include:['src/**/*.ts','src/**/*.tsx',...(next?['next-env.d.ts','.next/types/**/*.ts','.next/dev/types/**/*.ts']:['vite.config.ts'])],exclude:['node_modules']}),
     '.gitignore':'node_modules/\ndist/\n.next/\nnext-env.d.ts\n*.tsbuildinfo\n.env*\n',
     'src/lib/utils.ts':"import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\n\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)) }\n",
-    'src/styles.css':fs.readFileSync(path.join(root,'styles.css.tpl'),'utf8'),
-    'src/components/workspace.tsx':fs.readFileSync(path.join(root,'workspace.tsx.tpl'),'utf8')
+    'src/styles.css':template('styles.css')+(inset?template('app-shell.css'):''),
+    'src/components/services.tsx':template('services.tsx'),
+    'src/components/workspace.tsx':template(inset?'app-shell.tsx':'workspace.tsx')
   }
   if (next) {
     files['src/styles.d.ts']="declare module '*.css'\n"
