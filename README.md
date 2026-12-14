@@ -25,6 +25,29 @@ npx skills add vecrel/skills --skill webapp-design realtime-data-ui -a codex -y
 
 省略 `-a codex` 可按 CLI 提示选择工具。需要跨项目使用时可加 `-g`。安装后按客户端要求重新加载技能列表。
 
+## Web 应用脚手架
+
+`webapp-design` 优先参考 [ReUI Full-page Templates](https://reui.io/templates) 的页面组织和技术栈。已核对 [24 个模板的公开标签与来源](skills/webapp-design/references/reui-inventory.md)。全部使用 React、TypeScript 和 Tailwind CSS，23 个使用 Base UI，20 个采用 Nova 风格，18 个选用 Lucide。版本由本仓库独立选定。模板均标注 Ultimate 授权，仓库只提供原创示例。
+
+新项目默认 Vite 8，按需选择 Next.js 16。生成器预置 shadcn/ui 的 `base-nova` 配置、ReUI 注册表、主题变量、键盘可操作的 Tab 和固定布局表格。建议使用 Node 24 LTS。下列命令从安装技能的项目根目录执行。
+
+```sh
+node .agents/skills/webapp-design/scripts/scaffold.cjs --plan --preset dashboard --with query
+node .agents/skills/webapp-design/scripts/scaffold.cjs my-app --preset dashboard --with query
+cd my-app
+npm install
+npm run dev
+```
+
+| 预设 | 适用场景 | 基础栈之外的依赖 |
+| --- | --- | --- |
+| minimal | 轻量单页 | 无 |
+| dashboard | 看板、数据分析 | TanStack Table、Recharts |
+| operations | 管理后台 | dashboard 加 TanStack Query、React Hook Form、Zod、Vitest |
+| workflow | 节点编辑、流程编排 | React Flow、Motion、dnd-kit、React Hook Form、Zod |
+
+通过 `--framework next` 选择 App Router。用 `--with motion,forms` 组合功能。已有项目先用 `--plan`，避免覆盖或更换现有框架。预设声明应用依赖，安装技能本身不会安装这些包。参见[选择指南](skills/webapp-design/references/scaffold.md)和[版本清单](skills/webapp-design/assets/starter/stack.json)。
+
 ## 原生控件审查
 
 `webapp-design` 自带[源码扫描和浏览器检查](skills/webapp-design/references/audit.md)。在项目根目录指定前端源码目录即可扫描。使用 Node.js 18+，扫描本身无需安装依赖。

@@ -1,11 +1,15 @@
 ---
 name: webapp-design
-description: Design or review interactive web app screens, especially native controls, date pickers, browser dialogs, tab motion, overlays and keyboard states. For live refresh jitter alone, focus on data rendering.
+description: Scaffold, design or review web apps with ReUI and shadcn/ui patterns, especially native controls, date pickers, browser dialogs, tab motion, overlays and keyboard states. For live refresh jitter alone, focus on data rendering.
 ---
 
 # Web app design
 
 Identify the user's main action and inspect the closest working screen, shared components, theme variables and supported browsers. Reproduce the interaction when possible. For review requests, give findings with locations and observable effects. For implementation, fix the shared cause at the narrowest safe scope.
+
+## Project setup
+
+For new web apps and dependency decisions, first use the [preferred scaffold](references/scaffold.md). Choose the smallest preset for the product. Use the existing stack in established projects and compare with --plan before adding packages. Never scaffold over user files.
 
 ## Choose a focus
 
