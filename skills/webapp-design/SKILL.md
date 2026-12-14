@@ -10,7 +10,7 @@ Identify the user's main action and inspect the closest working screen, shared c
 ## Choose a focus
 
 - For inconsistent widgets, forms, keyboard behavior or overlays, consult [control patterns](references/controls.md).
-- For abrupt or distracting changes, consult [motion and state transitions](references/motion.md).
+- For interactive changes, follow [motion and state transitions](references/motion.md).
 - For a new screen, sketch the reading order and primary task first. Follow the app's spacing, density, typography and semantic color roles. Make one data view or action dominant. Preserve working interactions during a restyle.
 - For a mixed request, isolate the interaction problem from any data refresh problem. If available, use `realtime-data-ui` for the latter. Otherwise keep stable row identities, reserve column widths and test focus during updates.
 
@@ -21,6 +21,10 @@ Read only material needed for the current decision. Use the installed design sys
 Use product components for visible select menus, suggestions, date/time/color pickers and dialogs. Do not ship browser-default popups or application calls to alert, confirm or prompt. Keep accessible semantics and hidden backing controls. Follow [control patterns](references/controls.md) for exceptions.
 
 Before delivery, run the [source scan](scripts/scan-controls.cjs) on affected UI sources and shared controls. Check the rendered screen, including open and conditional states, using the [audit procedure](references/audit.md). Fix in-scope regressions or report findings for review-only requests. State any unverified controls or exceptions.
+
+## Required motion check
+
+Give navigation, tabs, pickers, drawers and changing views perceptible, interruptible transitions. Cover entry and exit, direction changes and mid-transition reversal. Keep polling quiet. Respect reduced motion. For each changed interaction, verify intermediate frames and final state with [motion checks](references/motion.md) or report what could not be observed. Explain any intentional instant change.
 
 ## Verify in use
 

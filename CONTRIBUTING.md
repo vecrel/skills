@@ -28,6 +28,7 @@ bash tests/install.sh
 
 ```sh
 node tests/controls.cjs
+node tests/motion.cjs
 DURATION_MS=60000 node tests/probe.cjs
 ```
 
