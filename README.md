@@ -48,6 +48,8 @@ npm run dev
 
 `dashboard` 和 `operations` 默认生成[内嵌式应用框架](skills/webapp-design/references/app-shell.md)，包含可折叠图标栏、页面搜索、独立手机抽屉和一体化指标区。桌面导航偏好在本地保存。`minimal` 和 `workflow` 保留简洁布局。执行 `--plan` 可查看布局和依赖。安装 Playwright 后，可对已启动的示例运行 `node tests/app-shell.cjs http://127.0.0.1:5173`，检查导航、搜索、移动抽屉和减少动效模式。
 
+所有预设都会生成 [Button、IconButton 和 SegmentedControl](skills/webapp-design/references/surfaces.md)，以及支持明暗主题的 `src/surfaces.css`。示例包括表格排序、重置和主题按钮。现有项目可单独复用样式变量与组件。
+
 通过 `--framework next` 选择 App Router。用 `--with motion,forms` 组合功能。已有项目先用 `--plan`，避免覆盖或更换现有框架。预设声明应用依赖，安装技能本身不会安装这些包。参见[选择指南](skills/webapp-design/references/scaffold.md)和[版本清单](skills/webapp-design/assets/starter/stack.json)。
 
 ## 原生控件审查

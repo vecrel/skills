@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { IconButton } from './surface-controls'
 import { Services, metrics } from './services'
 import { Layers, Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -15,10 +16,9 @@ export default function Workspace() {
           <span className="font-semibold">Systems</span>
           <span className="text-muted-foreground">/</span>
           <span>Overview</span>
-          <button aria-label="Dark theme" aria-pressed={dark} onClick={() => setDark(!dark)}
-            className="ml-auto rounded-md border bg-card p-2 shadow-xs hover:bg-muted">
+          <IconButton aria-label="Dark theme" aria-pressed={dark} onClick={()=>setDark(!dark)} className="ml-auto">
             {dark ? <Sun size={16}/> : <Moon size={16}/>}
-          </button>
+          </IconButton>
         </div>
       </header>
       <div className="mx-auto max-w-5xl space-y-5 px-4 py-8 sm:px-8">

@@ -20,7 +20,9 @@ try {
       generate(target,config)
       const inset=['dashboard','operations'].includes(preset)
       assert.equal(config.layout,inset?'inset':'simple')
-      assert(fs.existsSync(path.join(target,'src/components/services.tsx')))
+      for(const name of ['components/services.tsx','components/surface-controls.tsx','surfaces.css']){
+        assert(fs.existsSync(path.join(target,'src',name)))
+      }
       const pkg=JSON.parse(fs.readFileSync(path.join(target,'package.json')))
       const ui=JSON.parse(fs.readFileSync(path.join(target,'components.json')))
       assert.equal(ui.rsc,framework==='next')

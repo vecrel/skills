@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Dialog } from '@base-ui/react/dialog'
 import { Activity, Layers, LayoutDashboard, Menu, Moon, PanelLeft, Search, Sun, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { IconButton } from './surface-controls'
 import { Services, metrics } from './services'
 
 const pages = [
@@ -94,7 +95,7 @@ export default function Workspace() {
         onBlur={()=>setHint(null)} onPointerOut={()=>setHint(null)}
         onScroll={()=>setHint(null)} onKeyDown={()=>setHint(null)} onClick={()=>setHint(null)}>
         <div className="shell-brand"><Layers size={20}/>{!rail && <strong>Systems</strong>}
-          <button onClick={toggleRail} aria-expanded={!rail} aria-label={rail?'Expand sidebar':'Collapse sidebar'}><PanelLeft size={17}/></button>
+          <IconButton variant="ghost" onClick={toggleRail} aria-expanded={!rail} aria-label={rail?'Expand sidebar':'Collapse sidebar'}><PanelLeft size={17}/></IconButton>
         </div>
         {navigation(rail)}
       </aside>
@@ -114,9 +115,9 @@ export default function Workspace() {
           </Dialog.Root>
           <h1 className="font-semibold">{current.label}</h1>
           <span className="ml-auto text-xs text-muted-foreground">Sample data · Last hour</span>
-          <button aria-label="Dark theme" aria-pressed={dark} onClick={()=>setDark(!dark)} className="rounded-md border p-2 shadow-xs hover:bg-muted">
+          <IconButton aria-label="Dark theme" aria-pressed={dark} onClick={()=>setDark(!dark)}>
             {dark ? <Sun size={16}/> : <Moon size={16}/>}
-          </button>
+          </IconButton>
         </header>
         <div key={current.id} className="shell-view space-y-4 pb-5">
           {current.id==='overview' &&

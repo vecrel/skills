@@ -11,16 +11,17 @@
 .shell-search { width: 100%; margin: 16px 0; color: var(--muted-foreground); }
 .shell.rail .shell-brand { flex-direction: column; padding: 4px; }
 .shell.rail :is(.shell-search,nav a) { justify-content: center; }
-.shell-search, :is(.shell,.shell-drawer) nav [aria-current] {
-  background: var(--card); box-shadow: inset 0 0 0 1px var(--border),0 1px 2px #0001; font-weight: 500;
+.shell-search { background: var(--surface-inset); box-shadow: var(--surface-inset-shadow); }
+:is(.shell,.shell-drawer) nav [aria-current] {
+  background: var(--surface-raised); box-shadow: var(--surface-edge); font-weight: 500;
 }
 .shell-side svg,.shell-drawer svg { flex: none; }
 :is(.shell,.shell-drawer) nav a { margin-bottom: 4px; }
-:is(.shell,.shell-drawer) nav a:hover, .shell-brand button:hover, .shell-commands a:hover { background: var(--muted); }
+:is(.shell,.shell-drawer) nav a:not([aria-current]):hover, .shell-brand button:hover, .shell-commands a:hover { background: var(--muted); }
 .shell-menu { display: none; }
 .shell-shade { position: fixed; inset: 0; z-index: 10; background: #10101455; }
 .shell-commands, .shell-drawer {
-  position: fixed; z-index: 11; font-size: 14px; padding: 12px; color: var(--foreground); background: var(--card); box-shadow: 0 16px 60px #0002;
+  position: fixed; z-index: 11; font-size: 14px; padding: 12px; color: var(--foreground); background: var(--card); box-shadow: var(--surface-float);
 }
 .shell-commands { z-index: 13; top: 15vh; left: 50%; translate: -50% 0; width: min(92vw,460px); border-radius: 14px; max-height: 75dvh; overflow: auto; }
 .shell-drawer { inset: 0 auto 0 0; width: min(84vw,300px); overflow-y: auto; background: var(--muted); }

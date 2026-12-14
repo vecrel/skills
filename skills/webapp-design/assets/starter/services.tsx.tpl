@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+import { Button, SegmentedControl } from './surface-controls'
 import { Tabs } from '@base-ui/react/tabs'
 import { cn } from '@/lib/utils'
 
@@ -17,25 +19,37 @@ export const metrics = [
   ['Slow services', records.filter(r => r.status==='Slow').length + ' of ' + records.length],
 ]
 
+const sortOptions = [
+  {value:'requests',label:'Requests'},
+  {value:'latency',label:'Latency'},
+]
 export function Services() {
+  const [sort,setSort]=useState('requests')
+  const field=sort==='latency'?'latency':'requests'
+  const sorted=[...records].sort((a,b)=>b[field]-a[field])
   return (
     <Tabs.Root defaultValue="All" className="overflow-hidden rounded-xl border shadow-xs">
       <div className="flex items-center justify-between p-4">
         <h2 className="font-semibold">Services</h2>
-        <Tabs.List aria-label="Service status" className="relative isolate flex rounded-lg bg-muted p-[3px]">
+        <Tabs.List aria-label="Service status" data-surface="inset" className="relative isolate flex rounded-lg bg-muted p-[3px]">
           {groups.map(group => <Tabs.Tab key={group} value={group}
             className="rounded-md px-4 py-1 text-muted-foreground aria-selected:text-foreground">{group}</Tabs.Tab>)}
           <Tabs.Indicator className="tab-track"/>
         </Tabs.List>
+      </div>
+      <div className="flex flex-wrap items-center gap-3 border-t px-4 py-3">
+        <span className="text-xs text-muted-foreground">Sort by</span>
+        <SegmentedControl aria-label="Sort by" options={sortOptions} value={sort} onValueChange={setSort}/>
+        <Button className="ml-auto" disabled={sort==='requests'} onClick={()=>setSort('requests')}>Reset</Button>
       </div>
       {groups.map(group => (
         <Tabs.Panel key={group} value={group} className="overflow-auto">
           <table aria-label="Service health" className="w-full min-w-[450px] table-fixed text-left">
             <thead className="bg-muted text-xs text-muted-foreground">
               <tr>{['Service','Requests','Latency','Status'].map((name,i) =>
-                <th key={name} className={cn('border-t px-4 py-2 font-medium',i>0 && 'text-right')}>{name}</th>)}</tr>
+                <th key={name} aria-sort={name.toLowerCase()===sort?'descending':undefined} className={cn('border-t px-4 py-2 font-medium',i>0 && 'text-right')}>{name}</th>)}</tr>
             </thead>
-            <tbody>{records.filter(r=>group==='All'||r.status===group).map(r=>(
+            <tbody>{sorted.filter(r=>group==='All'||r.status===group).map(r=>(
               <tr key={r.name} className="border-t text-right hover:bg-muted/50">
                 <th scope="row" className="px-4 py-3 text-left font-medium">{r.name}</th>
                 <td className="px-4">{format.format(r.requests)}</td>

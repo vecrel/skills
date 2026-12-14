@@ -46,6 +46,8 @@ function generate(target,selection) {
     '.gitignore':'node_modules/\ndist/\n.next/\nnext-env.d.ts\n*.tsbuildinfo\n.env*\n',
     'src/lib/utils.ts':"import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\n\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)) }\n",
     'src/styles.css':template('styles.css')+(inset?template('app-shell.css'):''),
+    'src/surfaces.css':template('surfaces.css'),
+    'src/components/surface-controls.tsx':template('surface-controls.tsx'),
     'src/components/services.tsx':template('services.tsx'),
     'src/components/workspace.tsx':template(inset?'app-shell.tsx':'workspace.tsx')
   }
