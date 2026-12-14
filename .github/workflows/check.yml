@@ -18,6 +18,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install PyYAML==6.0.3
       - run: python scripts/check.py
+      - run: node tests/dependencies.cjs
       - run: bash tests/install.sh
       - name: Test rendered controls and live tables
         run: |

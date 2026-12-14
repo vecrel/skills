@@ -39,19 +39,31 @@ node .agents/skills/webapp-design/scripts/scan-controls.cjs src
 
 切页、标签、菜单、日期面板和抽屉需要检查中间帧、最终状态、快速反向操作和减少动态效果模式。参见[动效说明和逐帧检查脚本](skills/webapp-design/references/motion.md)。
 
-## 控制上下文
+## 按需安装第三方技能
 
-先按问题选一个主技能。客户端通常会在发现阶段读取技能名称与描述，具体加载行为取决于客户端。详细用法放在技能内部的 references 中，只读当前分支。两个技能之间没有强制依赖，安装它们不会拉取第三方技能、UI 组件库或应用框架。
+安装 `webapp-design` 时只安装主技能。支持运行本地命令的助手在实际使用时按[任务选择指南](skills/webapp-design/references/dependencies.md)调用脚本。日常小改动通常无需外部技能，每个任务最多选两个，视觉审查和深度改版互斥。
 
-| 需要补充的判断 | 可选来源 |
-| --- | --- |
-| 已有界面的视觉审查 | [unslop](https://heydamir.design/unslop) 或 [Impeccable](https://github.com/pbakaus/impeccable)，择一 |
-| 动效的触发、方向和中断 | [Emil Design Engineering](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng) |
-| 浏览器原生控件与兼容性 | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) |
-| 项目已使用 shadcn/ui | [shadcn 官方技能](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) |
-| 交付前的界面代码审查 | [Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) |
+| 任务 | 参数 | 官方来源 |
+| --- | --- | --- |
+| 视觉审查 | visual | [unslop](https://github.com/heydamir/unslop) |
+| 深度视觉改版 | redesign | [Impeccable](https://github.com/pbakaus/impeccable) |
+| 复杂动效 | motion | [Emil Design Engineering](https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng) |
+| 浏览器兼容性 | compat | [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) |
+| 已使用 shadcn/ui 的组件 | shadcn | [shadcn](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) |
+| 综合界面审查 | review | [Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) |
 
-以上是可选参考。遇到具体缺口时再查对应来源。保持项目现有约束，核对实际安装版本，避免把多个风格指南的要求叠加。技能无法保证模型的实际 token 开销或输出正确性。
+也可在目标项目手动运行。需要 Node.js 18+，首次下载需要支持稀疏检出的 Git 和 GitHub 网络访问。多包仓库请从应用子目录执行，并调整脚本路径。
+
+```sh
+node .agents/skills/webapp-design/scripts/ensure-skills.cjs motion compat --check
+node .agents/skills/webapp-design/scripts/ensure-skills.cjs motion compat
+node .agents/skills/webapp-design/scripts/ensure-skills.cjs motion compat --offline --json
+```
+
+- `--check` 只检查。设置 `WEBAPP_DESIGN_OFFLINE=1` 可关闭下载。缺失时助手继续使用主技能。
+- 先核对项目和用户目录下已有技能。缺失或版本不同时，将[指定提交](skills/webapp-design/dependencies.json)的副本下载到项目 `.agents/.webapp-design/`，验证 SHA-256 后直接读取所需章节。原有安装保持不变。
+- 辅助副本不注册进全局或项目的技能列表，避免额外自动触发。脚本不执行上游代码，也不安装 UI 库。助手会根据用户要求和项目规范选用建议。
+- `shadcn` 仅在应用目录存在对应的 components.json 配置或 package.json 依赖时安装。其他项目返回 `not-applicable`。
 
 ## 维护
 

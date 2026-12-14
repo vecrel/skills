@@ -21,6 +21,7 @@ skills/<name>/
 python3 -m venv .venv
 .venv/bin/python -m pip install PyYAML
 .venv/bin/python scripts/check.py
+node tests/dependencies.cjs
 bash tests/install.sh
 ```
 

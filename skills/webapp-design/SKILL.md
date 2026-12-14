@@ -14,7 +14,11 @@ Identify the user's main action and inspect the closest working screen, shared c
 - For a new screen, sketch the reading order and primary task first. Follow the app's spacing, density, typography and semantic color roles. Make one data view or action dominant. Preserve working interactions during a restyle.
 - For a mixed request, isolate the interaction problem from any data refresh problem. If available, use `realtime-data-ui` for the latter. Otherwise keep stable row identities, reserve column widths and test focus during updates.
 
-Read only material needed for the current decision. Use the installed design system and verified APIs. Introduce a library only when a concrete behavior is missing and its integration cost is justified. Avoid loading multiple general design guides. If a specialist is useful, ask it one narrowly scoped question or consult the matching documentation. Never assume an optional skill is installed or silently install it.
+Use the installed design system and verified APIs. Introduce a library only for a concrete gap. Read only what the task needs.
+
+## Optional specialists
+
+For visual critique, deep redesign, advanced motion, browser compatibility, existing shadcn/ui work or a comprehensive UI audit, follow [specialist routing](references/dependencies.md). Automatically run the [resolver](scripts/ensure-skills.cjs) for the relevant focus before consulting it. Use at most two helpers per task. For read-only work use --offline. Keep this skill primary and continue locally if a helper is unavailable.
 
 ## Required control check
 

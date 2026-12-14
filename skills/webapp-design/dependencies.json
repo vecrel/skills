@@ -1,0 +1,44 @@
+{
+  "visual": {
+    "name": "unslop",
+    "repo": "heydamir/unslop",
+    "dir": "skills/unslop",
+    "commit": "896748a3220f50b16070b065941d9abba9e9b4f3",
+    "sha256": "c814900f1540a299ebf006dea33a24767f148fcf68753e166ad7a148731a3794"
+  },
+  "redesign": {
+    "name": "impeccable",
+    "repo": "pbakaus/impeccable",
+    "dir": ".agents/skills/impeccable",
+    "commit": "e6b98eadca97dde59501841dcb437a26a252e27c",
+    "sha256": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2"
+  },
+  "motion": {
+    "name": "emil-design-eng",
+    "repo": "emilkowalski/skills",
+    "dir": "skills/emil-design-eng",
+    "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+    "sha256": "04a0079d8c7ffa2223872da7ec4422608ceefa5e07b714355ed9b7000c028b3d"
+  },
+  "compat": {
+    "name": "modern-web-guidance",
+    "repo": "GoogleChrome/modern-web-guidance",
+    "dir": "skills/modern-web-guidance",
+    "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+    "sha256": "43dcfbde51ea1f9a77ba9bc5ff3ab80bd7326fcc3a2551e0a06b8e99643f0fbd"
+  },
+  "shadcn": {
+    "name": "shadcn",
+    "repo": "shadcn-ui/ui",
+    "dir": "skills/shadcn",
+    "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+    "sha256": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed"
+  },
+  "review": {
+    "name": "web-design-guidelines",
+    "repo": "vercel-labs/agent-skills",
+    "dir": "skills/web-design-guidelines",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "sha256": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71"
+  }
+}
