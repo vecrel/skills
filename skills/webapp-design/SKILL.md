@@ -1,0 +1,21 @@
+---
+name: webapp-design
+description: Design or review interactive web app screens, especially inconsistent controls, tab motion, overlays and keyboard states. For live refresh jitter alone, focus on data rendering.
+---
+
+# Web app design
+
+Identify the user's main action and inspect the closest working screen, shared components, theme variables and supported browsers. Reproduce the interaction when possible. For review requests, give findings with locations and observable effects. For implementation, fix the shared cause at the narrowest safe scope.
+
+## Choose a focus
+
+- For inconsistent widgets, forms, keyboard behavior or overlays, consult [control patterns](references/controls.md).
+- For abrupt or distracting changes, consult [motion and state transitions](references/motion.md).
+- For a new screen, sketch the reading order and primary task first. Follow the app's spacing, density, typography and semantic color roles. Make one data view or action dominant. Preserve working interactions during a restyle.
+- For a mixed request, isolate the interaction problem from any data refresh problem. If available, use `realtime-data-ui` for the latter. Otherwise keep stable row identities, reserve column widths and test focus during updates.
+
+Read only material needed for the current decision. Use the installed design system and verified APIs. Introduce a library only when a concrete behavior is missing and its integration cost is justified. Avoid loading multiple general design guides. If a specialist is useful, ask it one narrowly scoped question or consult the matching documentation. Never assume an optional skill is installed or silently install it.
+
+## Verify in use
+
+Exercise the main task with pointer and keyboard, including cancellation, retry and fast repeat input. Check the narrowest supported layout, long labels, available themes and reduced motion. Confirm the final selection, visible content and focus agree. Record what you exercised, what changed and any untested state. A still image alone cannot verify a transition.

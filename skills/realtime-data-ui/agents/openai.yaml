@@ -1,0 +1,4 @@
+interface:
+  display_name: "Realtime Data UI"
+  short_description: "Keep live tables and charts stable during updates"
+  default_prompt: "Use $realtime-data-ui to eliminate column shifts and preserve focus while this live table updates."
