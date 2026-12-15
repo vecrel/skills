@@ -15,7 +15,7 @@ For new web apps and dependency decisions, first use the [preferred scaffold](re
 
 - For dashboards and admin consoles, prefer the [inset app shell](references/app-shell.md) when designing navigation or a new workspace. For infrastructure, monitoring or multi-tool consoles, use the [operations workspace](references/operations.md). Keep the product’s existing navigation model for unrelated edits.
 
-- For buttons, segmented filters and visual depth, use [shared surfaces](references/surfaces.md).
+- For buttons, segmented filters and visual depth, use [shared surfaces](references/surfaces.md). When matching screenshots, compare rendered component crops, sample colors and verify focus states there.
 - For inconsistent widgets, forms, keyboard behavior or overlays, consult [control patterns](references/controls.md).
 - For interactive changes, follow [motion and state transitions](references/motion.md).
 - For a new screen, sketch the reading order and primary task first. Follow the app's spacing, density, typography and semantic color roles. Make one data view or action dominant. Preserve working interactions during a restyle.

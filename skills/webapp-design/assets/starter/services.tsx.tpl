@@ -31,7 +31,7 @@ export function Services() {
     <Tabs.Root defaultValue="All" className="overflow-hidden rounded-xl border shadow-xs">
       <div className="flex items-center justify-between p-4">
         <h2 className="font-semibold">Services</h2>
-        <Tabs.List aria-label="Service status" data-surface="inset" className="relative isolate flex rounded-lg bg-muted p-[3px]">
+        <Tabs.List aria-label="Service status" data-surface="inset" className="relative isolate flex rounded-lg text-xs font-medium p-[3px]">
           {groups.map(group => <Tabs.Tab key={group} value={group}
             className="rounded-md px-4 py-1 text-muted-foreground aria-selected:text-foreground">{group}</Tabs.Tab>)}
           <Tabs.Indicator className="tab-track"/>

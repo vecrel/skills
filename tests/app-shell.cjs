@@ -62,6 +62,20 @@ const assert=require('node:assert/strict')
    await p.click('nav [href="#services"]')
    await p.waitForSelector('h1:text("Services")')
    await p.click('[aria-label="Dark theme"]')
+   await p.waitForSelector('.shell.dark')
+   const levels=await group.evaluate(el=>{
+     const luma=(node,pseudo)=>{
+       const rgb=getComputedStyle(node,pseudo).backgroundColor.match(/[0-9.]+/g).map(Number)
+       if(rgb.length===4 && rgb[3]===0)throw Error('Expected a solid control surface')
+       return rgb[0]*.213+rgb[1]*.715+rgb[2]*.072
+     }
+     const tabs=document.querySelector('[role=tablist]')
+     return {page:luma(el.closest('main')),track:luma(el),thumb:luma(el,'::before'),
+       tabs:luma(tabs),selected:luma(tabs.querySelector('.tab-track'))}
+   })
+   assert(levels.track<levels.page && levels.thumb>levels.page)
+   assert.equal(levels.tabs,levels.track)
+   assert.equal(levels.selected,levels.thumb)
    await p.keyboard.press('Control+k')
    await p.fill('.shell-commands input','over')
    await p.keyboard.press('Enter')

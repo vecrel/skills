@@ -43,11 +43,15 @@
   button:not(:disabled) { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 }
+[role="tablist"][data-surface="inset"] {
+  background: var(--surface-sunken);
+  box-shadow: var(--shadow-inset);
+}
 .tab-track {
   position: absolute; inset: 3px auto 3px 0; z-index: -1;
   width: var(--active-tab-width); transform: translateX(var(--active-tab-left));
-  background: var(--surface-raised); border-radius: var(--radius-md);
-  box-shadow: var(--surface-edge);
+  background: var(--surface-selected); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-control);
 }
 @media (prefers-reduced-motion: no-preference) {
   .tab-track { transition: transform 240ms cubic-bezier(.22,.75,.2,1), width 220ms ease; }
