@@ -33,6 +33,9 @@ try {
       assert.equal(!!pkg.devDependencies.vite,framework==='vite')
       assert.equal(!!pkg.dependencies.recharts,['operations','dashboard'].includes(preset))
       assert.equal(!!pkg.devDependencies.vitest,preset==='operations')
+      for(const family of ['geist','geist-mono']){
+        assert.equal(!!pkg.dependencies['@fontsource-variable/'+family],preset==='operations')
+      }
       assert.equal(!!pkg.dependencies.motion,preset==='workflow')
       assert.throws(()=>generate(target,config),/empty/)
       assert.deepEqual(JSON.parse(fs.readFileSync(path.join(target,'package.json'))),pkg)

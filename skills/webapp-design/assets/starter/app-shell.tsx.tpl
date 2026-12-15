@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { IconButton } from './surface-controls'
 import { Services, metrics } from './services'
 
+const operations = __OPERATIONS__
 const pages = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'services', label: 'Services', icon: Activity },
@@ -70,11 +71,19 @@ export default function Workspace() {
     setSearch(false)
     setTerm('')
   }
-  function navigation(compact:boolean) {
-    return <>
-      <button className="shell-search" aria-label="Search pages" onClick={()=>{setTerm('');setSearch(true)}}>
+  function searchButton(compact = false) {
+    return <button className="shell-search" aria-label="Search pages" onClick={()=>{setTerm('');setSearch(true)}}>
         <Search size={16}/>{!compact && <><span>Search pages</span><kbd className="ml-auto text-xs">⌘K</kbd></>}
       </button>
+  }
+  function themeButton() {
+    return <IconButton aria-label="Dark theme" aria-pressed={dark} onClick={()=>setDark(!dark)}>
+      {dark ? <Sun size={16}/> : <Moon size={16}/>}
+    </IconButton>
+  }
+  function navigation(compact:boolean, drawerView=false) {
+    return <>
+      {(!operations || drawerView) && searchButton(compact)}
       <nav aria-label="Workspace">
         {pages.map(({id,label,icon:Icon})=>
           <a key={id} href={'#'+id} aria-label={label} aria-current={current.id===id?'page':undefined} onClick={choose}>
@@ -87,16 +96,24 @@ export default function Workspace() {
   const matches = pages.filter(page=>page.label.toLowerCase().includes(term.trim().toLowerCase()))
   const theme = dark?'dark':''
   return (
-    <div className={cn('shell text-foreground text-sm',theme,rail && 'rail')}>
+    <div className={cn('shell text-foreground text-sm',theme,rail && 'rail',operations && 'operations')}>
       {rail && hint && <span aria-hidden className="rail-hint" style={{top:hint.top}}>{hint.text}</span>}
+      {operations && <div className="operations-bar">
+        <div className="shell-brand">
+          <IconButton variant="ghost" onClick={toggleRail} aria-expanded={!rail} aria-label={rail?'Expand sidebar':'Collapse sidebar'}><PanelLeft size={17}/></IconButton>
+          <Layers size={18}/><strong>Systems</strong>
+        </div>
+        {searchButton()}
+        <div className="operations-tools">{themeButton()}</div>
+      </div>}
       <aside className="shell-side"
         onPointerOver={event=>{if(event.pointerType!=='touch')showHint(event.target)}}
         onFocus={event=>showHint(event.target)}
         onBlur={()=>setHint(null)} onPointerOut={()=>setHint(null)}
         onScroll={()=>setHint(null)} onKeyDown={()=>setHint(null)} onClick={()=>setHint(null)}>
-        <div className="shell-brand"><Layers size={20}/>{!rail && <strong>Systems</strong>}
+        {!operations && <div className="shell-brand"><Layers size={20}/>{!rail && <strong>Systems</strong>}
           <IconButton variant="ghost" onClick={toggleRail} aria-expanded={!rail} aria-label={rail?'Expand sidebar':'Collapse sidebar'}><PanelLeft size={17}/></IconButton>
-        </div>
+        </div>}
         {navigation(rail)}
       </aside>
       <main className="min-w-0 rounded-2xl border bg-card px-4 shadow-xs sm:px-6">
@@ -109,15 +126,13 @@ export default function Workspace() {
                 <div className="shell-brand"><Dialog.Title>Systems</Dialog.Title>
                   <Dialog.Close aria-label="Close menu"><X size={18}/></Dialog.Close>
                 </div>
-                {navigation(false)}
+                {navigation(false,true)}
               </Dialog.Popup>
             </Dialog.Portal>
           </Dialog.Root>
           <h1 className="font-semibold">{current.label}</h1>
           <span className="ml-auto text-xs text-muted-foreground">Sample data · Last hour</span>
-          <IconButton aria-label="Dark theme" aria-pressed={dark} onClick={()=>setDark(!dark)}>
-            {dark ? <Sun size={16}/> : <Moon size={16}/>}
-          </IconButton>
+          <div className="shell-page-theme">{themeButton()}</div>
         </header>
         <div key={current.id} className="shell-view space-y-4 pb-5">
           {current.id==='overview' &&

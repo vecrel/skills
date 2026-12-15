@@ -43,10 +43,12 @@ npm run dev
 | --- | --- | --- |
 | minimal | 轻量单页 | 无 |
 | dashboard | 看板、数据分析 | TanStack Table、Recharts |
-| operations | 管理后台 | dashboard 加 TanStack Query、React Hook Form、Zod、Vitest |
+| operations | 运维、监控和基础设施管理 | dashboard 加 TanStack Query、React Hook Form、Zod、Vitest、Geist 与 Geist Mono |
 | workflow | 节点编辑、流程编排 | React Flow、Motion、dnd-kit、React Hook Form、Zod |
 
-`dashboard` 和 `operations` 默认生成[内嵌式应用框架](skills/webapp-design/references/app-shell.md)，包含可折叠图标栏、页面搜索、独立手机抽屉和一体化指标区。桌面导航偏好在本地保存。`minimal` 和 `workflow` 保留简洁布局。执行 `--plan` 可查看布局和依赖。安装 Playwright 后，可对已启动的示例运行 `node tests/app-shell.cjs http://127.0.0.1:5173`，检查导航、搜索、移动抽屉和减少动效模式。
+`dashboard` 和 `operations` 默认生成[内嵌式应用框架](skills/webapp-design/references/app-shell.md)，包含可折叠图标栏、页面搜索、独立手机抽屉和一体化指标区。桌面导航偏好在本地保存。
+
+[运维工作区](skills/webapp-design/references/operations.md)参考 ServerOS 的布局，桌面使用独立全局顶栏和居中搜索，页面操作留在内容区，手机搜索收进抽屉。使用 `--preset operations` 生成。其他预设可用 `--with typography` 单独选择本地字体。`minimal` 和 `workflow` 保留简洁布局。执行 `--plan` 可查看布局和依赖。安装 Playwright 后，可对已启动的示例运行 `node tests/app-shell.cjs http://127.0.0.1:5173`，检查导航、搜索、移动抽屉和减少动效模式。
 
 所有预设都会生成 [Button、IconButton 和 SegmentedControl](skills/webapp-design/references/surfaces.md)，以及支持明暗主题的 `src/surfaces.css`。示例包括表格排序、重置和主题按钮。现有项目可单独复用样式变量与组件。
 

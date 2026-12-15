@@ -4,7 +4,7 @@ Use this pattern for a multi-page dashboard or operations console where people s
 
 ## Start with the task
 
-- Identify the working context, such as a project or selected environment. Show it once. Put navigation and page search near the top of the sidebar. Reserve the bottom for persistent workspace details or account actions when they exist.
+- Identify the working context, such as a project or selected environment. Show it once. Keep navigation and page search together in the sidebar for a simple dashboard. For an [operations console](operations.md), place global search above the workspace. Reserve the bottom for persistent workspace details or account actions when they exist.
 - Use a quiet outer surface and one inset workspace with a thin border and modest radius. Place the page heading, current context and frequent actions on a compact line. Avoid repeating the same title in a breadcrumb, hero and card.
 - Group related measures into a single strip with stable tracks. Give the main task most of the remaining width. Keep filters by the view they affect. Display freshness or failures as text as well as color. Only show actions that work.
 - [Roster](https://roster-hr.reui.io/) illustrates the inset workspace, compact selection treatment and grouped metrics. [Flux](https://flux-agentops.reui.io/) illustrates operational context, search and hierarchy. Adapt public patterns using original code and the product’s own data.

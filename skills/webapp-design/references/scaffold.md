@@ -28,7 +28,7 @@ Every preset includes [surface tokens and controls](surfaces.md) in src/surfaces
 
 ## Workspace layout
 
-Dashboard and operations generate the [inset app shell](app-shell.md). Minimal and workflow keep a simple canvas. Check the layout field in the plan. The shell is an original example with hash navigation, a persistent desktop rail, page search, a mobile drawer and a shared metric strip. Replace the sample services and integrate the host router and permissions before use. The shell adds no packages.
+Dashboard and operations generate the [inset app shell](app-shell.md). Minimal and workflow keep a simple canvas. Check the layout field in the plan. The shell is an original example with hash navigation, a persistent desktop rail, page search, a mobile drawer and a shared metric strip. Replace the sample services and integrate the host router and permissions before use. The [operations workspace](operations.md) adds a desktop command bar and bundled Geist and Geist Mono variable fonts via the typography feature. Other presets can opt into the fonts with --with typography.
 
 ## Registry components
 

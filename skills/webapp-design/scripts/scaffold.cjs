@@ -29,6 +29,7 @@ function generate(target,selection) {
   const {pkg,framework,registry,features}=selection
   const next=framework==='next'
   const inset = selection.layout==='inset'
+  const operations = selection.preset==='operations'
   const template = name => fs.readFileSync(path.join(root,name+'.tpl'),'utf8')
   const files = {
     'package.json':json(pkg),
@@ -45,11 +46,13 @@ function generate(target,selection) {
       include:['src/**/*.ts','src/**/*.tsx',...(next?['next-env.d.ts','.next/types/**/*.ts','.next/dev/types/**/*.ts']:['vite.config.ts'])],exclude:['node_modules']}),
     '.gitignore':'node_modules/\ndist/\n.next/\nnext-env.d.ts\n*.tsbuildinfo\n.env*\n',
     'src/lib/utils.ts':"import { clsx, type ClassValue } from 'clsx'\nimport { twMerge } from 'tailwind-merge'\n\nexport function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)) }\n",
-    'src/styles.css':template('styles.css')+(inset?template('app-shell.css'):''),
+    'src/styles.css':template('styles.css')+(inset?template('app-shell.css'):'')+
+      (features.includes('typography')?template('typography.css'):'')+
+      (operations?template('operations.css'):''),
     'src/surfaces.css':template('surfaces.css'),
     'src/components/surface-controls.tsx':template('surface-controls.tsx'),
     'src/components/services.tsx':template('services.tsx'),
-    'src/components/workspace.tsx':template(inset?'app-shell.tsx':'workspace.tsx')
+    'src/components/workspace.tsx':template(inset?'app-shell.tsx':'workspace.tsx').replace('__OPERATIONS__',String(operations))
   }
   if (next) {
     files['src/styles.d.ts']="declare module '*.css'\n"

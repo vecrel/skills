@@ -11,6 +11,15 @@ const assert=require('node:assert/strict')
    p.on('pageerror',e=>errors.push(e.message))
    await p.goto(url)
    await p.waitForTimeout(450)
+   if(await p.locator('.operations').count()){
+     const bar=p.locator('.operations-bar')
+     await bar.locator('.shell-search').click()
+     await p.waitForSelector('.shell-commands input')
+     await p.keyboard.press('Escape')
+     await p.waitForSelector('.shell-commands',{state:'hidden'})
+     assert.equal(await p.locator('.shell-side .shell-search:visible').count(),0)
+     assert(await p.evaluate(()=>document.fonts.check('14px Geist') && document.body.scrollWidth<=innerWidth))
+   }
    const group=p.locator('[data-ui-segments]')
    const reset=p.getByRole('button',{name:'Reset'})
    assert(await reset.isDisabled())
@@ -39,6 +48,13 @@ const assert=require('node:assert/strict')
    await p.click('[aria-label="Collapse sidebar"]')
    await p.waitForTimeout(300)
    assert(await p.locator('main').evaluate(el=>el.getBoundingClientRect().left===64))
+   if(await p.locator('.operations').count()){
+     const bar=p.locator('.operations-bar')
+     assert(await bar.evaluate(el=>[...el.querySelectorAll('button,strong')].every(node=>{
+       const r=node.getBoundingClientRect(),bounds=el.getBoundingClientRect()
+       return r.top>=bounds.top && r.bottom<=bounds.bottom
+     })))
+   }
    await p.reload()
    await p.waitForSelector('.rail')
    await p.focus('nav [href="#services"]')
