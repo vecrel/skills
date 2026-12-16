@@ -98,10 +98,11 @@ function Report(){
 function Docs(){
   const [query,setQuery]=useState('')
   const entries=registry.filter(r=>(r.file+r.names.join(' ')+r.guide).toLowerCase().includes(query.trim().toLowerCase()))
-  return <div className="catalog docs">
+  const [theme]=useState(()=>{try{return sessionStorage.getItem('vecrel.theme')||'dark'}catch{return 'dark'}})
+  return <div className="catalog docs" data-surface-theme={theme}>
     <header><div className="line"><a href="#overview">← 运行概览</a><a href="#library">组件预览 →</a></div></header>
     <main>
-      <h1>组件文档 <small>Vecrel UI · v0.6</small></h1>
+      <h1>组件文档 <small>Vecrel UI · v0.7</small></h1>
       <p>从 UI 仓库根目录执行导出命令，目标目录需尚未创建。导入一次 surfaces.css，按需引入组件。</p>
       <Input type="search" aria-label="查找组件" placeholder="查找组件或用法" value={query} onChange={e=>setQuery(e.target.value)}/>
       {entries.map(r=><section key={r.file}>
@@ -127,14 +128,14 @@ export default function Workspace(){
 }
 
 function Catalog(){
-  const [theme,setTheme]=useState('light')
+  const [theme,setTheme]=useState(()=>{try{return sessionStorage.getItem('vecrel.theme')||'dark'}catch{return 'dark'}})
   return <SurfaceTheme value={theme==='light'?'light':'dark'}><div className="catalog"  data-surface-theme={theme}>
     <header><div className="line">
       <a href="#overview">← 运行概览</a><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M1 5h8l9 16-4 7z" fill="#8795ff"/><path d="M13 28 24 5h8L20 28Z" fill="#5465ee"/></svg>vecrel</strong>
       <SegmentedControl aria-label="主题" options={themes} value={theme} onValueChange={setTheme}/>
     </div></header>
     <main>
-      <h1>Design System <small>v0.6</small></h1>
+      <h1>Design System <small>v0.7</small></h1>
       <Report/>
       <div className="board">
         <Services/>

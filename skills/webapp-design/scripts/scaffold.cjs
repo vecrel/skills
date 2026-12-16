@@ -91,6 +91,7 @@ createRoot(document.getElementById('root')!).render(<StrictMode><Workspace /></S
     delete files['src/lib/utils.ts']
     delete files['components.json']
     files['src/components/workspace.tsx']=template('catalog.tsx')
+    for(const name of fs.readdirSync(path.join(root,'fonts')))files['src/fonts/'+name]=fs.readFileSync(path.join(root,'fonts',name))
     files['src/components/console.tsx']=template('console.tsx')
     files['src/components/registry.ts']=template('registry.ts')
     files['src/styles.css']="@import './surfaces.css';\n"+template('catalog.css')

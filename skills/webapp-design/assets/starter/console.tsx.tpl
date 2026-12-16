@@ -1,17 +1,17 @@
 import {useCallback,useEffect,useState} from 'react'
-import {Activity,BookOpen,Boxes,Database,Globe,LayoutDashboard,Moon,Pause,Play,Search,Server,SlidersHorizontal,Sun,Wifi,Zap} from 'lucide-react'
+import {Activity,BookOpen,Boxes,Network,Clock3,ArrowUpRight,ArrowDownLeft,Layers,ChartNoAxesColumn,Cpu,Command,MemoryStick,Cable,Maximize,Minimize,LayoutGrid,TriangleAlert,ChevronRight,Database,Globe,LayoutDashboard,Moon,Pause,Play,Search,Server,SlidersHorizontal,Sun,Wifi,Zap} from 'lucide-react'
 import {Button,IconButton,SegmentedControl} from './surface-controls'
 import {Input,SurfaceTheme,Switch} from './fields'
 import {StatusBadge,EntityLabel} from './identity'
 import {Dialog,Drawer,Popover,Toast} from './overlays'
 import {AppShell} from './shell'
 import {DataTable,Pagination,type Column,type Sort} from './data-table'
-import {Chart,MetricCard,Sparkline} from './charts'
+import {Chart,Sparkline} from './charts'
 
 const names=['Edge Gateway','Stream Relay','Event Queue','Object Storage','Primary DB','Auth Service','Media CDN','Search Index','Task Runner','Mail Dispatcher','API Router','Metrics Store','Edge Cache','Image Proxy','File Archive','Audit Pipeline','Task Scheduler','Account Sync']
-const sites=['新加坡','东京','法兰克福','香港','伦敦']
+const sites=['新加坡','法兰克福','硅谷','香港','伦敦','纽约']
 const glyphs=[Globe,Wifi,Zap,Boxes,Database,Server]
-const items=[{id:'overview',name:'运行概览',icon:<LayoutDashboard/>},{id:'services',name:'服务监控',icon:<Activity/>},{id:'library',name:'组件预览',icon:<Boxes/>},{id:'docs',name:'组件文档',icon:<BookOpen/>}]
+const items=[{id:'overview',name:'运行概览',group:'监控',icon:<LayoutDashboard/>},{id:'services',name:'服务监控',icon:<Activity/>},{id:'library',name:'组件预览',group:'设计系统',icon:<Boxes/>},{id:'docs',name:'组件文档',icon:<BookOpen/>}]
 const intervals=[{value:'30',label:'30 秒'},{value:'60',label:'1 分钟'},{value:'120',label:'2 分钟'}]
 const n=(tick:number,id:number)=>Math.max(1,Math.round(70+13*Math.sin(tick*1.51)+6*Math.cos(tick*.73)+26*Math.sin(tick/6+id*12)+12*Math.cos(tick*.72+id)+16*Math.cos(tick/2.8+id)+48*Math.max(0,Math.sin(tick/15+id*.19))))
 function snapshot(tick:number){
@@ -27,7 +27,7 @@ const total=(tick:number)=>snapshot(tick).reduce((s,r)=>s+r.rate,0)
 function sample(time:number){return {time:time*1000,value:total(time)}}
 const tick=()=>Math.floor(Date.now()/1000)
 export function Console({route,navigate}:{route:string;navigate:(r:string)=>void}){
-  const [theme,setTheme]=useState<'dark'|'light'>(()=>{try{return sessionStorage.getItem('vecrel.theme')==='dark'?'dark':'light'}catch{return 'light'}})
+  const [theme,setTheme]=useState<'dark'|'light'>(()=>{try{return sessionStorage.getItem('vecrel.theme')==='light'?'light':'dark'}catch{return 'dark'}})
   useEffect(()=>{try{sessionStorage.setItem('vecrel.theme',theme)}catch{}},[theme])
   const [width,resize]=useState(window.innerWidth)
   useEffect(()=>{
@@ -85,15 +85,75 @@ export function Console({route,navigate}:{route:string;navigate:(r:string)=>void
   const visible=width<=570?columns.filter(c=>['service','status','ms'].includes(c.id))
     .map(c=>({...c,width:c.id==='status'?78:c.id==='ms'?76:undefined})):
     width<1100?columns.filter(c=>c.id!=='history'&&c.id!=='site'):columns
+  const [finding,find]=useState(false)
+  const [term,search]=useState('')
+  const [rank,rankBy]=useState('rate')
+  const [full,expand]=useState(false)
+  const [group,setGroup]=useState<number|null>(null)
+  useEffect(()=>{
+    const key=(e:KeyboardEvent)=>{
+      if(e.key==='Escape')expand(false)
+      if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+        e.preventDefault()
+        if(!document.querySelector('[role="dialog"]'))find(true)
+      }
+    }
+    document.addEventListener('keydown',key)
+    return ()=>document.removeEventListener('keydown',key)
+  },[])
+  const details=(id:number)=>{select(id);show(true)}
+  const routes=[...items.slice(0,2).map(item=>item.id==='services'?{...item,count:rows.length}:item),
+    {id:'topology',name:'实时拓扑',icon:<Network/>},{id:'trend',name:'流量趋势',icon:<ChartNoAxesColumn/>},
+    {id:'alerts',name:'超限服务',icon:<TriangleAlert/>,count:alerts.length},...items.slice(2)]
+  const go=(id:string)=>{
+    find(false)
+    if(id==='alerts'){setQuery('');setOnly(true);filter(alerts.map(r=>r.id));setPage(1);navigate('services');return}
+    if(id==='trend'||id==='topology'){
+      navigate('overview')
+      setTimeout(()=>document.getElementById(id)?.scrollIntoView({block:'center'}),100)
+      return
+    }
+    navigate(id)
+  }
+  const matches=(text:string)=>text.toLowerCase().includes(term.trim().toLowerCase())
+  const avg=(r:RecordRow[])=>Math.round(r.reduce((a,b)=>a+b.ms,0)/r.length)
+  const sum=(r:RecordRow[])=>r.reduce((a,b)=>a+b.rate,0)
+  const [rankLock,lock]=useState<number[]|null>(null)
+  const ranking=rankLock?rankLock.map(id=>rows[id]):[...rows].sort((a,b)=>rank==='rate'?b.rate-a.rate:b.ms-a.ms).slice(0,5)
+  const groups=['边缘服务','消息处理','存储服务','应用服务'].map((name,id)=>({name,id,list:rows.filter(r=>r.id%4===id)}))
+  const zones=['亚太集群','欧洲集群','美洲集群'].map((name,id)=>({name,id,list:rows.filter(r=>r.id%3===id)}))
+  const series=points.map(p=>p.value)
+  const rates=series.map(v=>Math.round(v/1000*100)/100)
+  const colors=['#ff9652','#c592ff','#edb630','#1ecaef']
+  const clock=new Date(now*1000).toLocaleTimeString('zh-CN',{hour12:false})
   const summary=route==='overview'
   return <SurfaceTheme value={theme}><div className="monitor" data-surface-theme={theme}>
-    <AppShell items={items} active={route} storageKey="vecrel.demo.rail" onSelect={id=>{setPage(1);navigate(id)}}
-      brand={<><svg viewBox="0 0 32 32"><path d="M1 5h8l9 16-4 7z" fill="#8795ff"/><path d="M13 28 24 5h8L20 28Z" fill="#5465ee"/></svg><span>vecrel</span></>}
-      foot={<div className="version">Vecrel UI · v0.6</div>}
-      actions={<><span className="env">模拟环境</span>
-        <IconButton aria-label="切换主题" variant="ghost" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun/>:<Moon/>}</IconButton>
+    <AppShell items={routes} active={route} storageKey="vecrel.demo.rail" onSelect={go}
+      brand={<><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4d69ed"/><path d="M5 7h6l7 14-3 5z" fill="#fff"/><path d="M14 26 22 7h6L19 26z" fill="#a4f3ff"/></svg><span>Vecrel</span><em>服务网络</em></>}
+      center={<Dialog title="搜索页面和服务" open={finding} onOpenChange={v=>{find(v);search('')}}
+        trigger={<button type="button" className="omni" aria-label="搜索页面和服务"><Search/><span>搜索页面和服务</span><kbd><Command/> K</kbd></button>}>
+        <div className="results">
+          <Input type="search" autoFocus value={term} placeholder="输入服务名或页面" aria-label="搜索关键词" onChange={e=>search(e.target.value)}/>
+          {routes.filter(r=>matches(r.name)).map(r=><Button key={r.id} variant="ghost" onClick={()=>go(r.id)}>{r.icon}{r.name}</Button>)}
+          {rows.filter(r=>matches(r.name)).map(r=><Button variant="ghost" key={r.id} onClick={()=>{find(false);details(r.id)}}><Server/>{r.name}</Button>)}
+          {!routes.some(r=>matches(r.name))&&!rows.some(r=>matches(r.name))&&<p>无匹配结果</p>}
+        </div>
+      </Dialog>}
+      foot={<div className="cluster-box">
+        <button type="button" onClick={()=>go('services')}><span><Server/></span><div>服务集群<small>模拟环境 · 18 个服务</small></div><ChevronRight/></button>
+        <div><Activity/>正常占比<b>{((1-alerts.length/rows.length)*100).toFixed(1)}%</b></div>
+        <i><b style={{width:(1-alerts.length/rows.length)*100+'%'}}/></i>
+        <div><Clock3/>平均延迟<b>{avg(rows)} ms</b></div>
+        <i><b style={{width:Math.min(100,avg(rows)/limit*100)+'%'}}/></i>
+        <div>Vecrel UI v0.7<b>{sites.length} 个区域</b></div>
+      </div>}
+      actions={<>
+        <div className="pixel-field" aria-hidden="true">{Array.from({length:360},(_,i)=><i key={i} style={{opacity:(Math.sin(i*937)*.5+.5)**2*.58+.035,animationDelay:-(i%31)*.29+'s'}}/>)}</div>
+        <span className="env" data-paused={paused}><i/>{paused?'已暂停':'模拟更新'}<time>{clock}</time></span>
+        <IconButton aria-label={paused?'恢复更新':'暂停更新'} onClick={()=>pause(!paused)}>{paused?<Play/>:<Pause/>}</IconButton>
+        <IconButton aria-label="切换主题" onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun/>:<Moon/>}</IconButton>
         <Dialog title="设置延迟阈值" open={editor} onOpenChange={v=>{if(v)setDraft(String(limit));edit(v)}}
-          trigger={<Button><SlidersHorizontal/>阈值</Button>}>
+          trigger={<IconButton aria-label="阈值"><SlidersHorizontal/></IconButton>}>
           <form className="limit-form" onSubmit={e=>{
             e.preventDefault()
             if(!valid)return
@@ -105,22 +165,96 @@ export function Console({route,navigate}:{route:string;navigate:(r:string)=>void
           </form>
         </Dialog></>}>
       <div className="monitor-title"><h1>{summary?'运行概览':'服务监控'}</h1>
-        <Button onClick={()=>pause(!paused)}>{paused?<Play/>:<Pause/>}{paused?'恢复更新':'暂停更新'}</Button>
+        <Button variant="primary" onClick={()=>go(summary?'services':'overview')}><Network/>{summary?'查看服务':'运行概览'}</Button>
       </div>
-      {summary&&<div className="monitor-panel">
+      {summary&&<>
         <div className="metric-line">
-          <MetricCard label="请求速率" value={formatter.format(total(now))} unit="req/s"/>
-          <MetricCard label="平均延迟" value={Math.round(rows.reduce((s,r)=>s+r.ms,0)/rows.length)} unit="ms"/>
-          <MetricCard label="正常服务" value={rows.length-alerts.length} unit={'/ '+rows.length}/>
-          <MetricCard label="超过阈值" value={alerts.length} unit="项"/>
+          <div><label><ArrowDownLeft/>请求速率</label><b>{formatter.format(total(now))}</b> req/s<small>峰值 {formatter.format(Math.max(...series))} req/s</small>
+            <Sparkline label="请求速率" maxGap={1500} points={points.slice(-24)}/></div>
+          <div><label><Clock3/>平均延迟</label><b>{avg(rows)}</b> ms<small>最高 {Math.max(...rows.map(r=>r.ms))} ms</small>
+            <Sparkline label="平均延迟" maxGap={1500} color="var(--gold)" points={points.slice(-24).map(p=>({...p,value:avg(snapshot(p.time/1000))}))}/></div>
+          <div><label><Cable/>在线服务</label><b>{rows.length}</b> 项<small>{rows.length-alerts.length} 正常 · {alerts.length} 超限</small>
+            <div className="share"><i style={{width:(1-alerts.length/rows.length)*100+'%'}}/></div></div>
+          <div><label><Globe/>服务区域</label><b>{sites.length}</b> 个<small>{zones.length} 个活跃集群</small></div>
         </div>
-        <div className="chart-area">
-          <div className="monitor-tools"><h2>请求趋势</h2>
-            <SegmentedControl aria-label="时间范围" options={intervals} value={range} onValueChange={setRange}/>
+        <div id="topology" className="monitor-panel topology" data-expanded={full}>
+          <div className="monitor-tools"><h2>实时拓扑</h2><span>按服务组着色</span>
+            <IconButton aria-label={full?'退出放大':'放大拓扑'} onClick={()=>expand(!full)}>{full?<Minimize/>:<Maximize/>}</IconButton>
           </div>
-          <Chart points={points} maxGap={1500} label="请求趋势" unit=" req/s"/>
+          <div className="paths" data-paused={paused}>
+            <svg className="flow-paths" viewBox="0 0 1000 280" preserveAspectRatio="none" aria-hidden="true">
+              {groups.map(({id,list})=>zones.filter(z=>list.some(r=>z.list.includes(r))).map(z=>{
+                const a=50+60*id,b=72+68*z.id+id*4
+                const path='M255 '+a+' C365 '+a+' 360 '+(106+id*3)+' 475 '+(106+id*3)+' L525 '+(106+id*3)+' C633 '+(106+id*3)+' 635 '+b+' 745 '+b
+                return <g key={id+'-'+z.id} stroke={colors[id]} fill="none" opacity={group===null||id===group?1:.12}>
+                  <path d={path} strokeWidth="1.5" opacity=".5"/>
+                  <path className="travel" d={path} pathLength="500" strokeWidth="3" strokeLinecap="round" strokeDasharray="10 490" style={{animationDelay:-(z.id*1.2+id*.25)+'s'}}/>
+                </g>
+              }))}
+            </svg>
+            <div className="endpoints">{groups.map(({name,id,list})=>{
+              const Mark=[Globe,Zap,Database,Boxes][id]
+              return <button type="button" key={id} aria-pressed={group===id} onClick={()=>setGroup(group===id?null:id)}
+                style={{borderLeftColor:colors[id]}}><i style={{color:colors[id]}}><Mark/></i><div>{name}<small>{list.length} 项服务</small></div>
+                <div>{formatter.format(sum(list))} /s<small>{avg(list)} ms</small></div></button>
+            })}</div>
+            <div className="router">
+              <svg viewBox="0 0 184 124" className="machine" aria-hidden="true">
+          <defs>
+           <linearGradient id="roof" x1="0" x2=".8" y1="0" y2="1"><stop stopColor="#64707d"/><stop offset="1" stopColor="#313941"/></linearGradient>
+           <linearGradient id="face"><stop stopColor="#333b44"/><stop offset="1" stopColor="#20262f"/></linearGradient>
+           <g id="box" strokeLinejoin="round" strokeWidth=".9">
+            <path d="M12 48l80 34 80-34v17q0 4-5 6l-69 30q-6 3-12 0L17 71q-5-2-5-6Z" fill="url(#face)" stroke="#768290"/>
+            <path d="M92 83l80-35v17q0 4-5 6l-69 30-6 1.5z" fill="#151b23"/>
+            <path d="M16 43 86 13q6-3 12 0l70 30q9 4 0 8L98 82q-6 3-12 0L16 51q-9-4 0-8Z" fill="url(#roof)" stroke="#8995a4"/>
+           </g>
+           <pattern id="vents" width="4" height="14" patternUnits="userSpaceOnUse"><path stroke="#06090b" strokeWidth="2" d="M1 2v11"/></pattern>
+           <g id="jack"><rect width="12" height="8" fill="#0b1016" stroke="#65717e" rx="1"/><path d="M2 1.5h3" stroke="#62d9a8" strokeWidth="1.4"/><path d="M7 1.5h3" stroke="#f5bd6d"/></g>
+          </defs>
+          <use href="#box" y="14"/><use href="#box" y="-2"/>
+          <g transform="matrix(1 .44 0 1 21 57)"><use href="#jack"/><use href="#jack" x="16"/><use href="#jack" x="32"/><use href="#jack" x="48"/><path d="M1 21h36" stroke="#13181d" strokeWidth="3"/><path d="M49 21h10" stroke="#88d7fa" strokeWidth="2"/></g>
+          <path d="M0 0h52v14H0z" fill="url(#vents)" transform="matrix(1 -.44 0 1 109 80)"/>
+          <path d="M0 0h52v14H0z" fill="url(#vents)" transform="matrix(1 -.44 0 1 109 95)"/>
+          <g transform="matrix(.54 .233 -.54 .233 92 28)" aria-hidden="true">
+            <path d="M12 13L32 48 50 13" fill="none" stroke="#dbeaff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/>
+            <circle cx="50" cy="13" r="5" fill="#6df5dc"/>
+          </g>
+        </svg>
+              <b><i/>Vecrel Gateway</b>
+              <small>{formatter.format(total(now))} req/s</small>
+            </div>
+            <div className="endpoints regions">{zones.map(({name,id,list})=>{
+              const subset=list.filter(r=>group===null||r.id%4===group)
+              return <div key={id}><i><Server/></i><div>{name}<small>{subset.length} 项服务</small></div>
+                <div>{formatter.format(sum(subset))} /s<small>{avg(subset)} ms</small></div></div>
+            })}</div>
+          </div>
         </div>
-      </div>}
+        <div className="duo">
+          <div className="monitor-panel chart-area" id="trend">
+            <div className="monitor-tools"><h2>请求趋势</h2>
+              <SegmentedControl aria-label="时间范围" options={intervals} value={range} onValueChange={setRange}/>
+            </div>
+            <div className="legend">请求量 · 千次/秒</div>
+            <Chart points={points.map((p,i)=>({...p,value:rates[i]}))} maxGap={1500} label="请求趋势" unit="k req/s"/>
+            <div className="summary-stats">{['当前','平均','峰值'].map((title,i)=><div key={title}>{title}<b>{formatter.format([total(now),Math.round(series.reduce((a,b)=>a+b,0)/series.length),Math.max(...series)][i])} /s</b></div>)}</div>
+          </div>
+          <div className="monitor-panel rank-box" onMouseEnter={()=>lock(ranking.map(r=>r.id))} onMouseLeave={e=>{if(!e.currentTarget.contains(document.activeElement))lock(null)}}
+            onFocus={e=>{if(e.target.closest('button')?.parentElement===e.currentTarget)lock(ranking.map(r=>r.id))}}
+            onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))lock(null)}}>
+            <div className="monitor-tools"><h2>服务排行</h2>
+              <SegmentedControl aria-label="排行指标" options={[{value:'rate',label:'请求量'},{value:'ms',label:'延迟'}]} value={rank} onValueChange={v=>{lock(null);rankBy(v)}}/>
+            </div>
+            {ranking.map((r,j)=>{
+              const Mark=glyphs[r.id%glyphs.length],field=rank==='rate'?'rate':'ms'
+              return <button type="button" key={r.id} onClick={()=>details(r.id)}><span>{j+1}</span>
+                <i style={{color:colors[r.id%4]}}><Mark/></i><b>{r.name}</b>
+                <span className="share"><i style={{width:r[field]/Math.max(...rows.map(r=>r[field]))*100+'%'}}/></span>
+                <span>{formatter.format(r[field])}{rank==='rate'?' /s':' ms'}</span></button>
+            })}
+          </div>
+        </div>
+      </>}
       <div className="monitor-panel">
         <div className="monitor-tools search-tools">
           <h2>{summary?'服务状态':'服务列表'}</h2>
