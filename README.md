@@ -25,9 +25,9 @@ npx skills add vecrel/skills --skill webapp-design realtime-data-ui -a codex -y
 
 省略 `-a codex` 可按 CLI 提示选择工具。需要跨项目使用时可加 `-g`。安装后按客户端要求重新加载技能列表。
 
-## Vecrel Design System · v0.2
+## Vecrel Design System · v0.6
 
-[Vecrel UI](skills/webapp-design/references/design-system.md) 与所有脚手架共用同一份源码，包含 Button、IconButton、SegmentedControl、EntityLabel、StatusBadge、Select、DatePicker、Switch、Input 和 Tooltip。支持明暗主题和减少动效模式。示例只使用模拟数据。
+[Vecrel UI](skills/webapp-design/references/design-system.md) 与所有脚手架共用同一份源码，包含 Button、IconButton、SegmentedControl、EntityLabel、StatusBadge、Select、DatePicker、Switch、Input 和 Tooltip，以及弹窗、抽屉、浮层、提示、实时表格、分页、应用框架、侧栏、顶栏、图表、迷你趋势图和指标卡。预览包含模拟监控台、组件示例和可搜索文档。支持明暗主题和减少动效模式。示例只使用模拟数据。
 
 已安装 webapp-design 的项目可生成独立预览。在本仓库运行时将下方的 .agents/skills 换成 skills。
 

@@ -91,6 +91,8 @@ createRoot(document.getElementById('root')!).render(<StrictMode><Workspace /></S
     delete files['src/lib/utils.ts']
     delete files['components.json']
     files['src/components/workspace.tsx']=template('catalog.tsx')
+    files['src/components/console.tsx']=template('console.tsx')
+    files['src/components/registry.ts']=template('registry.ts')
     files['src/styles.css']="@import './surfaces.css';\n"+template('catalog.css')
     files['index.html']=files['index.html'].replace('lang="en"','lang="zh-CN"').replace('<title>Workspace','<title>Vecrel Design System')
   }

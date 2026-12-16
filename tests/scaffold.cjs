@@ -22,7 +22,7 @@ try {
   assert.throws(()=>run('export',kit),/EEXIST/)
   assert.throws(()=>run('preview',demo),/empty/)
   const sameKit=dir=>{
-    for(const name of ['components/surface-controls.tsx','components/identity.tsx','components/fields.tsx','components/date-picker.tsx','surfaces.css']){
+    for(const name of ['components/surface-controls.tsx','components/identity.tsx','components/fields.tsx','components/date-picker.tsx','components/overlays.tsx','components/shell.tsx','components/data-table.tsx','components/charts.tsx','surfaces.css']){
       assert.equal(fs.readFileSync(path.join(dir,'src',name),'utf8'),fs.readFileSync(path.join(kit,name),'utf8'))
     }
   }

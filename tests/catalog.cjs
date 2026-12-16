@@ -9,7 +9,7 @@ const controls=require('../skills/webapp-design/scripts/rendered-controls.cjs')
     p.setDefaultTimeout(4000)
     const errors=[]
     p.on('pageerror',e=>errors.push(e.message))
-    await p.goto(process.argv[2])
+    await p.goto(process.argv[2].split('#')[0]+'#library')
     await p.waitForSelector('.row')
     const group=p.locator('.services [role=radiogroup]')
     const rows=p.locator('.row')

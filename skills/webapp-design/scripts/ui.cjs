@@ -7,6 +7,7 @@ const read=name=>fs.readFileSync(path.join(assets,name+'.tpl'),'utf8')
 function sources(){
   return {
     'surfaces.css':read('surfaces.css'),
+    ...Object.fromEntries(['charts','overlays','data-table','shell'].map(name=>['components/'+name+'.tsx',read(name+'.tsx')])),
     'components/surface-controls.tsx':read('surface-controls.tsx'),
     'components/identity.tsx':read('identity.tsx'),
     'components/fields.tsx':read('fields.tsx'),
