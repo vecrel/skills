@@ -1,6 +1,6 @@
 ---
 name: webapp-design
-description: Scaffold, design or review web apps with ReUI and shadcn/ui patterns, including dashboard app shells, collapsible sidebars, raised buttons, native controls, date pickers, dialogs, motion and keyboard states. For live refresh jitter alone, focus on data rendering.
+description: Design, implement or audit web apps for consistent components and entities across pages, responsive dashboards, controls, motion and visual regressions. Includes ReUI and shadcn/ui patterns. For live refresh jitter alone, focus on data rendering.
 ---
 
 # Web app design
@@ -12,6 +12,12 @@ Identify the user's main action and inspect the closest working screen, shared c
 For new web apps and dependency decisions, first use the [preferred scaffold](references/scaffold.md). Choose the smallest preset for the product. Use the existing stack in established projects and compare with --plan before adding packages. Never scaffold over user files.
 
 ## Choose a focus
+
+Read only the relevant guide. Start from an existing approved component before adding a variant.
+
+- Repeated controls or conflicting overrides → [shared implementation](references/design-system.md). Repeated records, names or icons → [entity consistency](references/entity-consistency.md).
+- Linked filters, periods, pagination or pending changes → [interaction semantics](references/interaction-semantics.md).
+- Multi-page work → [product coverage](references/product-completeness.md). For measurable comparisons, use the [visual regression probes](references/visual-regression.md) and inspect flagged crops.
 
 - For dashboards and admin consoles, prefer the [inset app shell](references/app-shell.md) when designing navigation or a new workspace. For infrastructure, monitoring or multi-tool consoles, use the [operations workspace](references/operations.md). Keep the product’s existing navigation model for unrelated edits.
 

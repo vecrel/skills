@@ -4,8 +4,8 @@
 
 | 技能 | 适用场景 | 示例 |
 | --- | --- | --- |
-| [webapp-design](skills/webapp-design/SKILL.md) | 后台布局与侧栏、统一表单与浮层、键盘交互和切换动效 | 用 `$webapp-design` 改进策略选择器，快速切换后保留最后一次选择 |
-| [realtime-data-ui](skills/realtime-data-ui/SKILL.md) | 轮询和推送造成的列宽、顺序、焦点、滚动或图表问题 | 用 `$realtime-data-ui` 修复连接表刷新抖动，测量 60 秒的列宽偏移 |
+| [webapp-design](skills/webapp-design/SKILL.md) | 跨页面组件与实体一致性、后台布局、表单联动、动效和视觉回归 | 用 `$webapp-design` 改进策略选择器，快速切换后保留最后一次选择 |
+| [realtime-data-ui](skills/realtime-data-ui/SKILL.md) | 表格信息密度、日志聚合、实时刷新与交互稳定性 | 用 `$realtime-data-ui` 修复连接表刷新抖动，测量 60 秒的列宽偏移 |
 
 ## 安装
 
@@ -53,6 +53,20 @@ npm run dev
 所有预设都会生成 [Button、IconButton 和 SegmentedControl](skills/webapp-design/references/surfaces.md)，以及支持明暗主题的 `src/surfaces.css`。示例包括表格排序、重置和主题按钮。现有项目可单独复用样式变量与组件。
 
 通过 `--framework next` 选择 App Router。用 `--with motion,forms` 组合功能。已有项目先用 `--plan`，避免覆盖或更换现有框架。预设声明应用依赖，安装技能本身不会安装这些包。参见[选择指南](skills/webapp-design/references/scaffold.md)和[版本清单](skills/webapp-design/assets/starter/stack.json)。
+
+## 按需审查产品界面
+
+主入口只列出选择指南。两个技能可独立使用，额外的检查函数通过已有浏览器测试执行，不会自动安装依赖或访问站点。按任务选择相应的检查。
+
+| 遇到的问题 | 使用指南 | 浏览器检查 |
+| --- | --- | --- |
+| 同一控件在不同页面样式不一 | [优先复用设计系统](skills/webapp-design/references/design-system.md) · [实体一致性](skills/webapp-design/references/entity-consistency.md) | 比对同状态元素与伪元素的计算样式 |
+| 图表的月份、日期选择器、请求范围不一致 | [交互语义](skills/webapp-design/references/interaction-semantics.md) | 用受控响应核对值、操作顺序和最终结果 |
+| 侧栏底部、弹层或窄屏视图容易遗漏 | [产品完整性](skills/webapp-design/references/product-completeness.md) · [视觉回归示例](skills/webapp-design/references/visual-regression.md) | 检查裁剪、视口、文本对比度与组件差异 |
+| 列宽稳定但关键信息常被截断 | [信息密度与测量示例](skills/realtime-data-ui/references/data-density.md) | 按列报告样本量、字符数分位数、可见行数与截断比例 |
+| 日志刷屏或翻页丢失位置 | [日志查看器](skills/realtime-data-ui/references/log-viewer.md) | 核对分组前后条数、翻页、跟随与暂停 |
+
+测试使用合成数据。检查结果是复核线索，无法判断的情况单独标记。图标的视觉对齐、浮层遮挡、渐变和图片背景等仍需结合截图判断。
 
 ## 原生控件审查
 

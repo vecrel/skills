@@ -2,19 +2,15 @@
 
 ## Pin column geometry
 
-For a semantic table, give the table a definite width, fixed layout, and a colgroup with one flexible text column. For a grid, share one track definition between header and body. Reserve space for the scrollbar when overflow changes. Size from realistic worst cases, including localized numbers, signs, units, status icons and sort indicators.
+Use a definite table width, fixed layout and a colgroup, or share a grid track definition between header and body. Reserve scrollbar space when overflow changes. Size numeric and action tracks for localized values, signs, units, icons and sort indicators. Share remaining width between important text fields according to [observed clipping and task priority](data-density.md). For comparable fields start with an even split. A single elastic column works when only one field benefits from extra space.
 
-An example for a seven-column connection list with 16 px cell padding follows. Adapt it to the actual type scale and user zoom.
-
-| Column | Width | Overflow |
+| Example field | Sizing decision | Verify |
 | --- | --- | --- |
-| Destination | Remaining, at least 200 px | Ellipsis with keyboard-accessible full value |
-| Source | 156 px | One line plus a reserved secondary line |
-| Rule | 180 px | Same two-line allocation even when metadata is missing |
-| Route | 148 px | Full value in details |
-| Down, up, total | 124 px each | Align right, tabular figures, consistent unit precision |
+| Destination and rule | Share the flexible budget. Include protocol and type tags. | Measure the inner text of each, including the tightest desktop layout. |
+| Source and route | Reserve icon and label space separately. | Try known and ambiguous identities with long aliases. |
+| Rates and totals | Right-align tabular figures, size for the widest formatted sample. | Cross unit boundaries while a row is focused. |
 
-These tracks total 1056 px minimum. Put horizontal overflow on the table region, or switch to a documented compact layout at a breakpoint. Reserve a consistent line count in dense rows. Allow content expansion for accessibility. Keep header alignment when sorting and resizing. Persist user overrides per table and schema, clamp them when the viewport changes and provide reset.
+Start with one line for frequent comparisons. Allow a stable second line when it materially improves the task. Keep full values accessible by keyboard and touch. At narrow widths, show primary fields with on-demand detail or confine horizontal scroll to the table region. Check sort state, focus and the last action at zoom. Respect user column adjustments across refreshes and clamp them when the viewport changes.
 
 ## Reconcile each tick
 
