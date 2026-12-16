@@ -25,7 +25,8 @@ function plan(framework='vite',preset='minimal',withFeatures=[]) {
   return {framework,preset,layout:['dashboard','operations'].includes(preset)?'inset':'simple',features,pkg,registry:stack.registry}
 }
 
-function generate(target,selection) {
+function generate(target,selection,{catalog=false}={}) {
+  if(catalog && (selection.framework!=='vite' || selection.preset!=='minimal')) throw Error('Catalog uses the Vite minimal preset')
   const {pkg,framework,registry,features}=selection
   const next=framework==='next'
   const inset = selection.layout==='inset'
@@ -49,8 +50,7 @@ function generate(target,selection) {
     'src/styles.css':template('styles.css')+(inset?template('app-shell.css'):'')+
       (features.includes('typography')?template('typography.css'):'')+
       (operations?template('operations.css'):''),
-    'src/surfaces.css':template('surfaces.css'),
-    'src/components/surface-controls.tsx':template('surface-controls.tsx'),
+    ...Object.fromEntries(Object.entries(require('./ui.cjs').sources()).map(([name,body])=>['src/'+name,body])),
     'src/components/services.tsx':template('services.tsx'),
     'src/components/workspace.tsx':template(inset?'app-shell.tsx':'workspace.tsx').replace('__OPERATIONS__',String(operations))
   }
@@ -85,6 +85,14 @@ import './styles.css'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><Workspace /></StrictMode>)
 `
+  }
+  if (catalog) {
+    delete files['src/components/services.tsx']
+    delete files['src/lib/utils.ts']
+    delete files['components.json']
+    files['src/components/workspace.tsx']=template('catalog.tsx')
+    files['src/styles.css']="@import './surfaces.css';\n"+template('catalog.css')
+    files['index.html']=files['index.html'].replace('lang="en"','lang="zh-CN"').replace('<title>Workspace','<title>Vecrel Design System')
   }
   if (features.includes('test')) files['src/lib/utils.test.ts'] = `import { expect, test } from 'vitest'
 import { cn } from './utils'

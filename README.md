@@ -25,6 +25,27 @@ npx skills add vecrel/skills --skill webapp-design realtime-data-ui -a codex -y
 
 省略 `-a codex` 可按 CLI 提示选择工具。需要跨项目使用时可加 `-g`。安装后按客户端要求重新加载技能列表。
 
+## Vecrel Design System · v0.2
+
+[Vecrel UI](skills/webapp-design/references/design-system.md) 与所有脚手架共用同一份源码，包含 Button、IconButton、SegmentedControl、EntityLabel、StatusBadge、Select、DatePicker、Switch、Input 和 Tooltip。支持明暗主题和减少动效模式。示例只使用模拟数据。
+
+已安装 webapp-design 的项目可生成独立预览。在本仓库运行时将下方的 .agents/skills 换成 skills。
+
+```sh
+node .agents/skills/webapp-design/scripts/ui.cjs preview ui-preview
+cd ui-preview
+npm install
+npm run dev
+```
+
+已有 React 19 + TypeScript 项目也可以只导出组件和 CSS。请在包含 src 的项目根目录运行，目标目录必须尚未创建。新表单控件依赖 @base-ui/react 1.9.0 和 lucide-react 1.91.0。导出后手动引入一次样式。已使用本仓库脚手架的项目直接使用内置组件即可。
+
+```sh
+node .agents/skills/webapp-design/scripts/ui.cjs export src/vecrel
+```
+
+在仓库根目录运行 `node tests/scaffold.cjs` 可验证预览、源码导出和八种脚手架组合的组件一致性。安装 Playwright 后，运行 `node tests/catalog.cjs http://localhost:5173` 可验证已启动的预览页，按实际地址调整端口。
+
 ## Web 应用脚手架
 
 `webapp-design` 优先参考 [ReUI Full-page Templates](https://reui.io/templates) 的页面组织和技术栈。已核对 [24 个模板的公开标签与来源](skills/webapp-design/references/reui-inventory.md)。全部使用 React、TypeScript 和 Tailwind CSS，23 个使用 Base UI，20 个采用 Nova 风格，18 个选用 Lucide。版本由本仓库独立选定。模板均标注 Ultimate 授权，仓库只提供原创示例。

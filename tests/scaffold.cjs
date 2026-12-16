@@ -13,11 +13,27 @@ try {
   assert.throws(()=>plan('next','minimal',['router']))
   assert.throws(()=>plan('vite','unknown'))
   assert.throws(()=>plan('vite','minimal',['not-a-package']))
+  const ui=require.resolve('../skills/webapp-design/scripts/ui.cjs')
+  const run=(action,dir)=>execFileSync(process.execPath,[ui,action,dir],{stdio:'pipe'})
+  const kit=path.join(root,'kit')
+  const demo=path.join(root,'demo')
+  run('export',kit)
+  run('preview',demo)
+  assert.throws(()=>run('export',kit),/EEXIST/)
+  assert.throws(()=>run('preview',demo),/empty/)
+  const sameKit=dir=>{
+    for(const name of ['components/surface-controls.tsx','components/identity.tsx','components/fields.tsx','components/date-picker.tsx','surfaces.css']){
+      assert.equal(fs.readFileSync(path.join(dir,'src',name),'utf8'),fs.readFileSync(path.join(kit,name),'utf8'))
+    }
+  }
+  sameKit(demo)
+  assert.match(fs.readFileSync(path.join(demo,'src/components/workspace.tsx'),'utf8'),/StatusBadge/)
   for (const framework of ['vite','next']) {
     for (const preset of ['minimal','dashboard','operations','workflow']) {
       const target=path.join(root,framework+preset)
       const config=plan(framework,preset)
       generate(target,config)
+      sameKit(target)
       const inset=['dashboard','operations'].includes(preset)
       assert.equal(config.layout,inset?'inset':'simple')
       for(const name of ['components/services.tsx','components/surface-controls.tsx','surfaces.css']){

@@ -1,5 +1,6 @@
 'use client'
 
+import { EntityLabel, StatusBadge } from './identity'
 import { useState } from 'react'
 import { Button, SegmentedControl } from './surface-controls'
 import { Tabs } from '@base-ui/react/tabs'
@@ -51,12 +52,10 @@ export function Services() {
             </thead>
             <tbody>{sorted.filter(r=>group==='All'||r.status===group).map(r=>(
               <tr key={r.name} className="border-t text-right hover:bg-muted/50">
-                <th scope="row" className="px-4 py-3 text-left font-medium">{r.name}</th>
+                <th scope="row" className="px-4 py-3 text-left font-medium"><EntityLabel compact entity={{name:r.name}}/></th>
                 <td className="px-4">{format.format(r.requests)}</td>
                 <td className="px-4">{r.latency} ms</td>
-                <td className="px-4"><span className={cn('rounded-md px-2 py-1 text-xs font-medium',
-                  r.status==='Slow' ? 'bg-amber-500/10 text-amber-800 dark:text-amber-300' :
-                    'bg-emerald-500/10 text-emerald-800 dark:text-emerald-300')}>{r.status}</span></td>
+                <td className="px-4"><StatusBadge tone={r.status==='Slow'?'warning':'success'}>{r.status}</StatusBadge></td>
               </tr>
             ))}</tbody>
           </table>
